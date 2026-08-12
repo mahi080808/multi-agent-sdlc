@@ -1,0 +1,10 @@
+version: "3.9"
+services:
+  sandbox:
+    build: ./docker
+    image: agent-sandbox:latest
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /workspace:size=256m
+    command: ["sleep", "infinity"]
